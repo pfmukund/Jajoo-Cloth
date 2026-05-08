@@ -1,0 +1,25 @@
+# Dependencies
+**/node_modules/
+
+# Build output
+**/dist/
+**/build/
+
+# Logs / OS
+**/.DS_Store
+*.log
+.cache/
+.idea/
+.vscode/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Reference assets (kept on disk but not committed)
+Jcc.png
+JCC- Logo.jpeg
+
+# muk skill pack lives separately
+muk/

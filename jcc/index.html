@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FAF8F3" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/png" href="/img/jcc-logo.png" />
+    <link rel="apple-touch-icon" href="/img/jcc-logo-1k.png" />
+    <title>Jajoo Cloth Centre — Kathmandu's Heritage Textile House Since 1961</title>
+    <meta name="description" content="Kathmandu's heritage textile house since 1961 — sixty-five years of mill-direct suiting, shirting, sarees, bridal couture, Egyptian cotton and Dhaka weaves. Wholesale and retail across all 7 provinces of Nepal." />
+    <meta name="keywords" content="cloth shop Kathmandu, premium fabric Nepal, wholesale textile Kathmandu, bridal lehenga Nepal, suiting shirting wholesale, Banarasi silk Nepal, Dhaka cloth, Jajoo Cloth Centre, Indra Chowk fabric" />
+
+    <script>
+      // Apply stored theme before paint to avoid flash.
+      try {
+        var t = localStorage.getItem('jcc-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Warm up the Unsplash image CDNs that serve hero / showcase product
+         photos so DNS + TLS handshakes happen in parallel with the HTML parse,
+         shaving ~150–300ms off the first product image LCP on cold loads. -->
+    <link rel="preconnect" href="https://source.unsplash.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="dns-prefetch" href="https://source.unsplash.com" />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <!-- Trimmed font weights for faster first paint. font-display:swap is built into v2. -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..600;1,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
