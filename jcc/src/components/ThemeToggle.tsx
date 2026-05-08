@@ -5,10 +5,10 @@ type Theme = "light" | "dark";
 const KEY = "jcc-theme";
 
 function getInitial(): Theme {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   const stored = window.localStorage.getItem(KEY) as Theme | null;
   if (stored === "light" || stored === "dark") return stored;
-  return "light";
+  return "dark";
 }
 
 type DocumentWithViewTransition = Document & {
