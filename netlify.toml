@@ -1,0 +1,35 @@
+# The Vite app lives in jcc/, not at the repo root. Without `base`, Netlify
+# autodetects the wrong directory, finds no package.json, and either skips
+# the build or serves a 404. `publish` is resolved relative to `base`, so
+# this points at jcc/dist.
+[build]
+  base    = "jcc/"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION  = "20"
+  # Skip optional darwin-arm64 binding on Linux build hosts (Rolldown).
+  NPM_FLAGS     = "--no-audit --no-fund"
+
+# SPA fallback — React Router owns all routes, so any non-asset request
+# should be served the built index.html and let the client router resolve.
+# Netlify checks /assets/* etc. as static files first; only unmatched paths
+# fall through to this rule.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# Long-cache hashed build assets — Vite emits content-hashed filenames
+# under /assets, so they're safe to cache aggressively.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Don't cache the HTML shell — it references the latest hashed bundles.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
